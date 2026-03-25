@@ -62,6 +62,7 @@ public class UserController {
         user.setName(name);
         user.setSurname(surname);
         user.setAge(age);
+        userService.updateUser(user);
         return "redirect:/users";
     }
 
