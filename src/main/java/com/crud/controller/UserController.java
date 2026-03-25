@@ -20,6 +20,11 @@ public class UserController {
         this.userService = userService;
     }
 
+    @RequestMapping(value = "/", method = RequestMethod.GET)
+    public String redirectToUsers() {
+        return "redirect:/users";
+    }
+
     @RequestMapping(method = RequestMethod.GET)
     public String listUsers(Model model) {
         model.addAttribute("users", userService.listUsers());
