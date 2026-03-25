@@ -1,9 +1,13 @@
 package com.crud.controller;
 
+import com.crud.model.User;
 import com.crud.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
 @RequestMapping("/users")
@@ -14,5 +18,24 @@ public class UserController {
     @Autowired
     public UserController(UserService userService) {
         this.userService = userService;
+    }
+
+    @RequestMapping(method = RequestMethod.GET)
+    public String listUsers(Model model) {
+        model.addAttribute("users", userService.listUsers());
+        return "users/list";
+    }
+
+    @RequestMapping(value = "/add", method = RequestMethod.GET)
+    public String showAddForm(Model model) {
+        model.addAttribute("user", new User());
+        return "users/add";
+    }
+
+    @RequestMapping(value = "/edit", method = RequestMethod.POST)
+    public String showEditForm(@RequestParam("id") Long id, Model model) {
+        User user = userService.getUser(id);
+        model.addAttribute("user", user);
+        return "users/edit";
     }
 }
