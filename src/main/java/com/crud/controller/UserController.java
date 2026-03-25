@@ -59,4 +59,10 @@ public class UserController {
         user.setAge(age);
         return "redirect:/users";
     }
+
+    @RequestMapping(value = "/delete", method = RequestMethod.POST)
+    public String deleteUser(@RequestParam("id") Long id) {
+        userService.deleteUser(id);
+        return "redirect:/users";
+    }
 }
