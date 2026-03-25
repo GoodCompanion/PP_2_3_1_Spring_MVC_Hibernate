@@ -32,10 +32,12 @@ public class UserController {
         return "users/add";
     }
 
-    @RequestMapping(value = "/edit", method = RequestMethod.POST)
+    @RequestMapping(value = "/edit", method = RequestMethod.GET)
     public String showEditForm(@RequestParam("id") Long id, Model model) {
         User user = userService.getUser(id);
         model.addAttribute("user", user);
         return "users/edit";
     }
+
+    public
 }
