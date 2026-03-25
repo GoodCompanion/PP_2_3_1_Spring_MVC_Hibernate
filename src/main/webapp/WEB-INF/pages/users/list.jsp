@@ -1,8 +1,8 @@
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ page contentType="text/html;charset=UTF-8" language="java" isELIgnored="false" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 <html>
 <head>
-    <title>User List</title>
+    <title>Список пользователей</title>
     <style>
         table {
             border-collapse: collapse;
@@ -25,39 +25,54 @@
             background-color: #4CAF50;
             border: none;
             cursor: pointer;
+            display: inline-block;
         }
         .delete-btn {
             background-color: #f44336;
         }
+        .empty-message {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-style: italic;
+        }
     </style>
 </head>
 <body>
-    <h2>User List</h2>
-    <a href="${pageContext.request.contextPath}/users/add" class="button">Add New User</a>
+    <h2>Список пользователей</h2>
+    <a href="<%= request.getContextPath() %>/users/add" class="button">Добавить пользователя</a>
     <br/><br/>
-    <table>
-        <tr>
-            <th>ID</th>
-            <th>Name</th>
-            <th>Surname</th>
-            <th>Age</th>
-            <th>Actions</th>
-        </tr>
-        <c:forEach items="${users}" var="user">
-            <tr>
-                <td>${user.id}</td>
-                <td>${user.name}</td>
-                <td>${user.surname}</td>
-                <td>${user.age}</td>
-                <td>
-                    <a href="${pageContext.request.contextPath}/users/edit?id=${user.id}" class="button">Edit</a>
-                    <form action="${pageContext.request.contextPath}/users/delete" method="post" style="display:inline;">
-                        <input type="hidden" name="id" value="${user.id}">
-                        <button type="submit" class="button delete-btn" onclick="return confirm('Are you sure?')">Delete</button>
-                    </form>
-                </td>
-            </tr>
-        </c:forEach>
-    </table>
+
+    <c:choose>
+        <c:when test="${empty users}">
+            <div class="empty-message">Пользователей нет</div>
+        </c:when>
+        <c:otherwise>
+            <table border="1">
+                <tr>
+                    <th>ID</th>
+                    <th>Имя</th>
+                    <th>Фамилия</th>
+                    <th>Возраст</th>
+                    <th>Действия</th>
+                </tr>
+                <c:forEach items="${users}" var="user">
+                    <tr>
+                        <td>${user.id}</td>
+                        <td>${user.name}</td>
+                        <td>${user.surname}</td>
+                        <td>${user.age}</td>
+                        <td>
+                            <a href="<%= request.getContextPath() %>/users/edit?id=${user.id}" class="button">Редактировать</a>
+                            <form action="<%= request.getContextPath() %>/users/delete" method="post" style="display:inline;">
+                                <input type="hidden" name="id" value="${user.id}">
+                                <button type="submit" class="button delete-btn" onclick="return confirm('Вы уверены?')">Удалить</button>
+                            </form>
+                        </td>
+                    </tr>
+                </c:forEach>
+            </table>
+        </c:otherwise>
+    </c:choose>
 </body>
 </html>
