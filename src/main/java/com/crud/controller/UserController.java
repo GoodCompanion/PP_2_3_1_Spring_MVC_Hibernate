@@ -32,6 +32,12 @@ public class UserController {
         return "users/add";
     }
 
+    public String addUser(String name, String surname, int age) {
+        User user = new User(name, surname, age);
+        userService.addUser(user);
+        return "redirect:/users";
+    }
+
     @RequestMapping(value = "/edit", method = RequestMethod.GET)
     public String showEditForm(@RequestParam("id") Long id, Model model) {
         User user = userService.getUser(id);
@@ -39,5 +45,4 @@ public class UserController {
         return "users/edit";
     }
 
-    public
 }
