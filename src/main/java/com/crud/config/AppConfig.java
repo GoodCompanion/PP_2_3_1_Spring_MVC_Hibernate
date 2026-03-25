@@ -47,6 +47,8 @@ public class AppConfig {
         jpaProperties.put("hibernate.dialect", DIALECT);
         jpaProperties.put("hibernate.format_sql", "true");
         jpaProperties.put("hibernate.hbm2ddl.auto", "update");
+        jpaProperties.put("hibernate.connection.characterEncoding", "UTF-8");
+        jpaProperties.put("hibernate.connection.useUnicode", "true");
         emf.setJpaProperties(jpaProperties);
         return emf;
     }
