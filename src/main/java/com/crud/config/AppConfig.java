@@ -46,7 +46,7 @@ public class AppConfig {
         Properties jpaProperties = new Properties();
         jpaProperties.put("hibernate.dialect", DIALECT);
         jpaProperties.put("hibernate.format_sql", "true");
-        jpaProperties.put("hibernate.hbm2ddl.auto", "create");
+        jpaProperties.put("hibernate.hbm2ddl.auto", "update");
         emf.setJpaProperties(jpaProperties);
         return emf;
     }
