@@ -32,7 +32,10 @@ public class UserController {
         return "users/add";
     }
 
-    public String addUser(String name, String surname, int age) {
+    @RequestMapping(value = "/add", method = RequestMethod.POST)
+    public String addUser(@RequestParam("name") String name,
+                          @RequestParam("surname") String surname,
+                          @RequestParam("age") int age) {
         User user = new User(name, surname, age);
         userService.addUser(user);
         return "redirect:/users";
