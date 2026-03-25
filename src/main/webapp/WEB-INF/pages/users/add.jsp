@@ -3,44 +3,124 @@
 <head>
     <title>Добавление пользователя</title>
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
         .form-group {
-            margin-bottom: 15px;
+            margin-bottom: 20px;
         }
+
         label {
-            display: inline-block;
-            width: 100px;
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
         }
-        .button {
-            padding: 5px 10px;
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+            box-sizing: border-box;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            text-decoration: none;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            min-width: 100px;
+        }
+
+        .btn-primary {
             background-color: #4CAF50;
             color: white;
-            border: none;
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-block;
         }
-        .cancel {
+
+        .btn-primary:hover {
+            background-color: #45a049;
+        }
+
+        .btn-cancel {
             background-color: #666;
+            color: white;
+        }
+
+        .btn-cancel:hover {
+            background-color: #555;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 25px;
         }
     </style>
 </head>
 <body>
-    <h2>Добавление нового пользователя</h2>
-    <form action="<%= request.getContextPath() %>/users/add" method="post">
-        <div class="form-group">
-            <label>Имя:</label>
-            <input type="text" name="name" required>
-        </div>
-        <div class="form-group">
-            <label>Фамилия:</label>
-            <input type="text" name="surname" required>
-        </div>
-        <div class="form-group">
-            <label>Возраст:</label>
-            <input type="number" name="age" required min="0" max="150">
-        </div>
-        <button type="submit" class="button">Сохранить</button>
-        <a href="<%= request.getContextPath() %>/users" class="button cancel">Отмена</a>
-    </form>
+    <div class="container">
+        <h2>Добавление пользователя</h2>
+
+        <form action="<%= request.getContextPath() %>/users/add" method="post">
+            <div class="form-group">
+                <label>Имя:</label>
+                <input type="text" name="name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Фамилия:</label>
+                <input type="text" name="surname" required>
+            </div>
+
+            <div class="form-group">
+                <label>Возраст:</label>
+                <input type="number" name="age" required min="0" max="150">
+            </div>
+
+            <div class="buttons">
+                <button type="submit" class="btn btn-primary">Сохранить</button>
+                <a href="<%= request.getContextPath() %>/users" class="btn btn-cancel">Отмена</a>
+            </div>
+        </form>
+    </div>
 </body>
 </html>
