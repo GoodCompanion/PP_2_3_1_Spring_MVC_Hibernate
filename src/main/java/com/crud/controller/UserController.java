@@ -48,4 +48,12 @@ public class UserController {
         return "users/edit";
     }
 
+    @RequestMapping(value = "/edit", method = RequestMethod.POST)
+    public String updateUser(Long id, String name, String surname, int age) {
+        User user = userService.getUser(id);
+        user.setName(name);
+        user.setSurname(surname);
+        user.setAge(age);
+        return "redirect:/users";
+    }
 }
