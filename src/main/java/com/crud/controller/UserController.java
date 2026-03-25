@@ -49,7 +49,10 @@ public class UserController {
     }
 
     @RequestMapping(value = "/edit", method = RequestMethod.POST)
-    public String updateUser(Long id, String name, String surname, int age) {
+    public String updateUser(@RequestParam("id") Long id,
+                             @RequestParam("name") String name,
+                             @RequestParam("surname") String surname,
+                             @RequestParam("age") int age) {
         User user = userService.getUser(id);
         user.setName(name);
         user.setSurname(surname);
