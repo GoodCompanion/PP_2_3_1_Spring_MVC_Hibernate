@@ -18,7 +18,7 @@ import java.util.Properties;
 public class AppConfig {
     public static final String DIALECT = "org.hibernate.dialect.MySQL8Dialect";
     public static final String DRIVER = "com.mysql.cj.jdbc.Driver";
-    public static final String URL = "jdbc:mysql://localhost:3306/my_db?useSSL=false&serverTimezone=UTC";
+    public static final String URL = "jdbc:mysql://localhost:3306/my_db?useSSL=false&serverTimezone=UTC&useUnicode=true&characterEncoding=UTF-8";
     public static final String USERNAME = "bestuser";
     public static final String PASSWORD = "bestuser";
 
