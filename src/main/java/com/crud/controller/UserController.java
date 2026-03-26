@@ -5,9 +5,7 @@ import com.crud.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 
 @Controller
 @RequestMapping("/users")
@@ -20,19 +18,19 @@ public class UserController {
         this.userService = userService;
     }
 
-    @RequestMapping(method = RequestMethod.GET)
+    @GetMapping
     public String listUsers(Model model) {
         model.addAttribute("users", userService.listUsers());
         return "users/list";
     }
 
-    @RequestMapping(value = "/add", method = RequestMethod.GET)
+    @GetMapping("/add")
     public String showAddForm(Model model) {
         model.addAttribute("user", new User());
         return "users/add";
     }
 
-    @RequestMapping(value = "/add", method = RequestMethod.POST)
+    @PostMapping("/add")
     public String addUser(@RequestParam("name") String name,
                           @RequestParam("surname") String surname,
                           @RequestParam("age") int age) {
@@ -41,14 +39,14 @@ public class UserController {
         return "redirect:/users";
     }
 
-    @RequestMapping(value = "/edit", method = RequestMethod.GET)
+    @GetMapping("/edit")
     public String showEditForm(@RequestParam("id") Long id, Model model) {
         User user = userService.getUser(id);
         model.addAttribute("user", user);
         return "users/edit";
     }
 
-    @RequestMapping(value = "/edit", method = RequestMethod.POST)
+    @PostMapping("/edit")
     public String updateUser(@RequestParam("id") Long id,
                              @RequestParam("name") String name,
                              @RequestParam("surname") String surname,
@@ -61,7 +59,7 @@ public class UserController {
         return "redirect:/users";
     }
 
-    @RequestMapping(value = "/delete", method = RequestMethod.POST)
+    @PostMapping("/delete")
     public String deleteUser(@RequestParam("id") Long id) {
         userService.deleteUser(id);
         return "redirect:/users";
